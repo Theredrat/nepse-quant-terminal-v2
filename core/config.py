@@ -10,7 +10,7 @@ load_dotenv()
 BASE_DIR = Path(__file__).parent.parent
 
 # Paths
-DB_PATH        = BASE_DIR / "data" / "nepse_market_data.db"
+DB_PATH = Path(os.getenv("NEPSE_DB", str(BASE_DIR / "data" / "nepse_market_data.db")))
 LOG_DIR        = BASE_DIR / "logs"
 DATA_DIR       = BASE_DIR / "data"
 
@@ -19,7 +19,7 @@ TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN", "")
 TELEGRAM_CHAT  = os.getenv("TELEGRAM_CHAT", "")
 
 # Scanner
-MIN_VOLUME     = 100_000_000   # 100M min volume filter
+MIN_VOLUME     = 0  # Stock volume in shares, not rupees   # 100M min volume filter
 EQUITY_ONLY    = True
 
 # Whale brokers

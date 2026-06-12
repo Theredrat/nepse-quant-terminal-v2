@@ -7,7 +7,7 @@ from pathlib import Path
 
 # DB path
 BASE_DIR = Path(__file__).parent.parent
-DB_PATH = BASE_DIR / "data" / "nepse_market_data.db"
+from core.config import DB_PATH
 
 
 def get_connection(db_path=None):
